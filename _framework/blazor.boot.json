@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ThekenkasseAppWeb",
   "resources": {
-    "hash": "sha256-lShPNHQXK0VZVKx6lnVdMkt6wVwDfAgVyE3beSvVY+U=",
+    "hash": "sha256-cYnh9Yu5eLFiIICeudTJowplfbIsoUiujRF1WwiMfyA=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-4g0GzvOXSwZvTLca4PrWJkoeltz+V9IF/hEFDcnVros="
     },
@@ -109,7 +109,7 @@
       "System.wasm": "sha256-YSihFa+YInKtLQNBZCK8pNPmas5a97BeIhBK9Cl2Qx8=",
       "netstandard.wasm": "sha256-MjYHLQ6ee9bjPrJqe7H6COtQAW52W9HQce75ChAvnIs=",
       "System.Private.CoreLib.wasm": "sha256-nxTukIT6M7hg7vEb4KwTz8psFTzMOMiPBnMFtxG/1w8=",
-      "ThekenkasseAppWeb.wasm": "sha256-QHqIjZTi5t+lVnjUdZXxT1L4hKlzmST8EwQ24O83S3U="
+      "ThekenkasseAppWeb.wasm": "sha256-bh4WGBQyhdga/JrufIsjH3ePh0ZlYA4tGU1TUCE5Q+U="
     }
   },
   "cacheBootResources": true,
