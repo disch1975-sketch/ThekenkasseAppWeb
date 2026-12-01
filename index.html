@@ -2,39 +2,41 @@
 <html lang="de">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <title>ThekenkasseAppWeb</title>
 
     <base href="/" id="baseHref" />
 
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#000000">
-    <link rel="apple-touch-icon" href="images/appicon-192.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="apple-touch-icon" href="images/appicon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
 
     <script>
         (function () {
-            var base = document.getElementById('baseHref');
-            if (window.location.hostname.includes('github.io')) {
-                base.setAttribute('href', '/ThekenkasseAppWeb/');
+            const base = document.getElementById("baseHref");
+            if (!base) return;
+
+            if (window.location.hostname.includes("github.io")) {
+                base.setAttribute("href", "/ThekenkasseAppWeb/");
             } else {
-                base.setAttribute('href', '/');
+                base.setAttribute("href", "/");
             }
         })();
     </script>
 
-    <link rel="stylesheet" href="./css/bootstrap/bootstrap.min.css" />
-    <link rel="stylesheet" href="./css/app.css" />
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
-    <link href="./ThekenkasseAppWeb.styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="ThekenkasseAppWeb.styles.css" />
 
-    <link href="./css/Animation/rotate90.css" rel="stylesheet" />
-    <link href="./css/Animation/sterneblinken.css" rel="stylesheet" />
-    <link href="./css/Animation/zweimalblickrot.css" rel="stylesheet" />
-    <link href="css/kassenbericht.css?V=1" rel="stylesheet" />
-    <link href="css/getraenkeberichte.css?v=1" rel="stylesheet" />
-    <link href="css/vereinsbericht.css?v=1" rel="stylesheet" />
+    <link rel="stylesheet" href="css/Animation/rotate90.css" />
+    <link rel="stylesheet" href="css/Animation/sterneblinken.css" />
+    <link rel="stylesheet" href="css/Animation/zweimalblickrot.css" />
+    <link rel="stylesheet" href="css/kassenbericht.css?v=1" />
+    <link rel="stylesheet" href="css/getraenkeberichte.css?v=1" />
+    <link rel="stylesheet" href="css/vereinsbericht.css?v=1" />
 
     <script src="js/site.js"></script>
 
@@ -58,11 +60,11 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-image: url('images/carbon.png');
+            background-image: url("images/carbon.png");
             background-size: cover;
             display: flex;
             justify-content: center;
-            align-items: start;
+            align-items: flex-start;
             padding-top: 10px;
             color: white;
             font-family: sans-serif;
@@ -70,6 +72,7 @@
 
         .login-container {
             width: 400px;
+            max-width: 92vw;
             text-align: center;
         }
 
@@ -83,12 +86,15 @@
 
         .startpage-logo img {
             width: 300px;
+            max-width: 100%;
             height: auto;
             border-radius: 20px;
+            display: block;
         }
 
         .loading-bar-container {
             width: 220px;
+            max-width: 100%;
             height: 12px;
             background: #444;
             border-radius: 6px;
@@ -113,36 +119,25 @@
 <body>
 
     <div id="app">
-
         <div id="loading-screen">
-
             <div class="background">
-
                 <div class="login-container">
-
-                    <!-- LOGO -->
                     <div class="logo-frame startpage-logo">
                         <img src="images/thekenkasse_logo.png" alt="Logo" />
                     </div>
 
-                    <!-- TEXT -->
-                    <div style="font-size:22px; margin-bottom:10px;">
+                    <div style="font-size: 22px; margin-bottom: 10px;">
                         App wird vorbereitet…
                     </div>
 
-                    <!-- PROGRESS -->
                     <div id="progressText" class="loading-percent">0%</div>
 
                     <div class="loading-bar-container">
                         <div id="progressBar" class="loading-bar-fill"></div>
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <div id="blazor-error-ui">
@@ -151,15 +146,21 @@
         <a class="dismiss">🗙</a>
     </div>
 
-
     <script src="inactivity.js"></script>
     <script src="barcode.js"></script>
 
     <script>
         let progress = 0;
-        let interval;
+        let interval = null;
 
         function startFakeLoading() {
+            if (interval) {
+                clearInterval(interval);
+            }
+
+            progress = 0;
+            updateProgress(0);
+
             interval = setInterval(() => {
                 if (progress < 90) {
                     progress += Math.random() * 5;
@@ -178,66 +179,53 @@
         }
 
         function finishLoading() {
-            clearInterval(interval);
+            if (interval) {
+                clearInterval(interval);
+                interval = null;
+            }
+
             updateProgress(100);
 
             const loader = document.getElementById("loading-screen");
+            if (!loader) return;
+
             loader.classList.add("fade-out");
 
             setTimeout(() => {
                 loader.style.display = "none";
             }, 400);
         }
-
-        startFakeLoading();
     </script>
 
-    <!-- ⌨️ GLOBAL KEYBOARD LISTENER (WICHTIG FÜR PIN) -->
+    <!-- GLOBAL KEYBOARD LISTENER (WICHTIG FÜR PIN) -->
     <script>
         window.listenerRegistered = false;
 
         window.addGlobalKeyListener = function () {
-
-            // Nur einmal registrieren
             if (window.listenerRegistered)
                 return;
 
             window.listenerRegistered = true;
 
-            document.addEventListener('keydown', function (e) {
-
-                // BACKSPACE
+            document.addEventListener("keydown", function (e) {
                 if (e.key === "Backspace") {
-                    DotNet.invokeMethodAsync(
-                        "ThekenkasseAppWeb",
-                        "HandleKeyFromJS",
-                        "BACK"
-                    );
+                    DotNet.invokeMethodAsync("ThekenkasseAppWeb", "HandleKeyFromJS", "BACK");
                     return;
                 }
 
-                // Zahlen
                 if (e.key >= "0" && e.key <= "9") {
-                    DotNet.invokeMethodAsync(
-                        "ThekenkasseAppWeb",
-                        "HandleKeyFromJS",
-                        e.key
-                    );
+                    DotNet.invokeMethodAsync("ThekenkasseAppWeb", "HandleKeyFromJS", e.key);
                     return;
                 }
 
-                // Stern
                 if (e.key === "*") {
-                    DotNet.invokeMethodAsync(
-                        "ThekenkasseAppWeb",
-                        "HandleKeyFromJS",
-                        "*"
-                    );
+                    DotNet.invokeMethodAsync("ThekenkasseAppWeb", "HandleKeyFromJS", "*");
                 }
             });
         };
     </script>
-    <script src="./_framework/blazor.webassembly.js" autostart="false"></script>
+
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
 
     <script>
         startFakeLoading();
