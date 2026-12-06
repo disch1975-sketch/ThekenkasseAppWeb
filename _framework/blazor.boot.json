@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ThekenkasseAppWeb",
   "resources": {
-    "hash": "sha256-fhdFUSZSvVMwkz7wG6SxYNXmnPK20zKPupyDxBKObBw=",
+    "hash": "sha256-9k9l7DDobC5iumR8VohsbN4I/1YDmvlvzG12MLjnW4k=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-4g0GzvOXSwZvTLca4PrWJkoeltz+V9IF/hEFDcnVros="
     },
@@ -70,7 +70,7 @@
       "System.Formats.Asn1.wasm": "sha256-AlbrehMjniWOcyNjuNoGUbNOEaWt5bl/SsPCiiTKRHg=",
       "System.IO.Compression.wasm": "sha256-zC2jYJa5JkA9wDgyic3JJ0oy7cANmJsa3I75a6fGGlM=",
       "System.Linq.Expressions.wasm": "sha256-DRv99UBQ28Uh6OoebWw/hJklOqiiO4U2qgBCTnvX0GE=",
-      "System.Linq.wasm": "sha256-58YnWb51Wktw2lGwrwgAK/rBo1KLOQAOhRoTMH9ShZI=",
+      "System.Linq.wasm": "sha256-1GHLUhsELFqc1Q7UCbYnzPtPLX8BlP9l0qxJIMWf7AE=",
       "System.Memory.wasm": "sha256-Ktab2IQqYv2qNQkHl6Sfd4bMExguzLCmWvzKWZ877Vs=",
       "System.Net.Http.wasm": "sha256-Mk5MbJTxlqHiVVEcHQpT17qPT0UdA/MVfaAoJcJsIJ4=",
       "System.Net.NetworkInformation.wasm": "sha256-XoSccM25fmATNqe/m2/2pXDZVFh3LZxGY3908hdId8w=",
@@ -109,7 +109,7 @@
       "System.wasm": "sha256-YSihFa+YInKtLQNBZCK8pNPmas5a97BeIhBK9Cl2Qx8=",
       "netstandard.wasm": "sha256-MjYHLQ6ee9bjPrJqe7H6COtQAW52W9HQce75ChAvnIs=",
       "System.Private.CoreLib.wasm": "sha256-nxTukIT6M7hg7vEb4KwTz8psFTzMOMiPBnMFtxG/1w8=",
-      "ThekenkasseAppWeb.wasm": "sha256-c2lC77uOygRjKN/BNEHiqaDTTFK1lIbElgQC3KJmryY="
+      "ThekenkasseAppWeb.wasm": "sha256-d8Fzktf3Ctp1pOGZg8TbJ3v1p60bANspowDejWf1iBQ="
     }
   },
   "cacheBootResources": true,
